@@ -15,7 +15,7 @@ An educational lab, working and tested (36 tests).
 ## Features
 
 - **Cryptography** (`crypto.py`): `encrypt`/`decrypt` with passphrase-based key derivation (random salt); `EncryptedPackage` wraps salt+data; `CryptoError` on failures.
-- **Backup** (`backup.py`): `BackupManager` — creates the ZIP (`_make_archive`), encrypts, uploads and records a `BackupInfo`; `IntegrityError` on verification failure.
+- **Backup** (`backup.py`): `BackupManager`, creates the ZIP (`_make_archive`), encrypts, uploads and records a `BackupInfo`; `IntegrityError` on verification failure.
 - **Pluggable storage** (`storage.py`): the `StorageBackend` ABC with `S3Backend` (boto3) and `LocalFakeBackend`; `create_storage(backend="fake"|"s3")`.
 - **Rotation** (`rotate --keep N`): keeps only the N most recent.
 - **Verification** (`verify <id>`): hash checked at restore time.
@@ -45,7 +45,7 @@ flowchart LR
 
 ## Repository layout
 
-```
+```text
 backup-remoto-s3-criptografado/
 ├── pyproject.toml · BRIEF.md
 ├── src/backup_s3/
@@ -79,7 +79,7 @@ For production: swap `--backend fake` for `--backend s3 <bucket>`.
 
 ## Tests and quality
 
-Real command (verified by the agent — moto installed):
+Real command (verified by the agent, moto installed):
 
 ```bash
 PYTHONPATH=src python -m pytest tests/
@@ -88,13 +88,13 @@ PYTHONPATH=src python -m pytest tests/
 
 ## Technical decisions and trade-offs
 
-- **Pluggable backend (S3 or fake)**: the whole suite runs without AWS or a network.
-- **Client-side encryption before upload**: storage never sees the data in the clear.
-- **Hash verification on restore**: `verify` checks integrity before declaring success.
+- Pluggable backend (S3 or fake): the whole suite runs without AWS or a network.
+- Client-side encryption before upload: storage never sees the data in the clear.
+- Hash verification on restore: `verify` checks integrity before declaring success.
 
 ## Known limitations and roadmap
 
-- Custom key derivation (educational) — for production, prefer audited schemes (age, restic, gpg).
+- Custom key derivation (educational), for production, prefer audited schemes (age, restic, gpg).
 - A full backup per run (no incremental).
 
 ## Development process
@@ -103,4 +103,4 @@ An individual project by Kelvin Oliveira, built with orchestrated AI agents and 
 
 ## License and author
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira. Author: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfolio](https://kelvinoliveiracode.github.io/portfolio/)
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira. Author: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfolio](https://kelvinoliveiracode.github.io/portfolio/)

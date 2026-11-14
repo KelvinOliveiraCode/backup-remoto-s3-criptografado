@@ -15,7 +15,7 @@ Laboratório educacional funcional e testado (36 testes).
 ## Funcionalidades
 
 - **Criptografia** (`crypto.py`): `encrypt`/`decrypt` com derivação de chave por passphrase (salt aleatório); `EncryptedPackage` empacota salt+dados; `CryptoError` em falhas.
-- **Backup** (`backup.py`): `BackupManager` — cria o ZIP (`_make_archive`), cifra, envia e registra `BackupInfo`; `IntegrityError` na verificação.
+- **Backup** (`backup.py`): `BackupManager`, cria o ZIP (`_make_archive`), cifra, envia e registra `BackupInfo`; `IntegrityError` na verificação.
 - **Armazenamento plugável** (`storage.py`): `StorageBackend` (ABC) com `S3Backend` (boto3) e `LocalFakeBackend`; `create_storage(backend="fake"|"s3")`.
 - **Rotação** (`rotate --keep N`): mantém apenas os N mais recentes.
 - **Verificação** (`verify <id>`): hash conferido no restauro.
@@ -45,7 +45,7 @@ flowchart LR
 
 ## Estrutura do repositório
 
-```
+```text
 backup-remoto-s3-criptografado/
 ├── pyproject.toml · BRIEF.md
 ├── src/backup_s3/
@@ -79,7 +79,7 @@ Para produção: troque `--backend fake` por `--backend s3 <bucket>`.
 
 ## Testes e qualidade
 
-Comando real (verificado pelo agente — moto instalado):
+Comando real (verificado pelo agente, moto instalado):
 
 ```bash
 PYTHONPATH=src python -m pytest tests/
@@ -88,13 +88,13 @@ PYTHONPATH=src python -m pytest tests/
 
 ## Decisões técnicas e trade-offs
 
-- **Backend plugável (S3 ou fake)**: toda a suite roda sem AWS nem rede.
-- **Cifração client-side antes do upload**: o armazenamento nunca vê os dados em claro.
-- **Verificação de hash no restauro**: o `verify` confere a integridade antes de declarar OK.
+- Backend plugável (S3 ou fake): toda a suite roda sem AWS nem rede.
+- Cifração client-side antes do upload: o armazenamento nunca vê os dados em claro.
+- Verificação de hash no restauro: o `verify` confere a integridade antes de declarar OK.
 
 ## Limitações conhecidas e roadmap
 
-- Derivação de chave própria (educacional) — para produção, prefira esquemas auditados (age, restic, gpg).
+- Derivação de chave própria (educacional), para produção, prefira esquemas auditados (age, restic, gpg).
 - Backup completo por execução (sem incremental).
 
 ## Processo de desenvolvimento
@@ -103,4 +103,4 @@ Projeto individual de Kelvin Oliveira, construído com agentes de IA orquestrado
 
 ## Licença e autor
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira. Autor: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfólio](https://kelvinoliveiracode.github.io/portfolio/)
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira. Autor: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfólio](https://kelvinoliveiracode.github.io/portfolio/)
